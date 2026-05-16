@@ -1,0 +1,3 @@
+# Dev Delta Storage Paths
+storage_base_path: "/tmp/data"
+checkpoint_base_path: "/tmp/checkpoints"

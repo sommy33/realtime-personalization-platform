@@ -1,0 +1,4 @@
+# Dev Event Hub Connection Info
+kafka.bootstrap.servers: "localhost:9092"
+subscribe: "cdc_topic_dev,clickstream_dev"
+startingOffsets: "earliest"

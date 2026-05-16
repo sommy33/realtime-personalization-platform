@@ -1,0 +1,4 @@
+# Prod Event Hub Connection Info
+kafka.bootstrap.servers: "prod-eventhub.servicebus.windows.net:9093"
+subscribe: "cdc_topic_prod,clickstream_prod"
+startingOffsets: "latest"

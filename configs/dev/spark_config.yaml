@@ -1,0 +1,6 @@
+# Dev Environment Spark Configuration
+spark.sql.shuffle.partitions: "4"
+spark.default.parallelism: "4"
+spark.sql.streaming.statefulOperator.checkCorrectness.enabled: "true"
+spark.driver.memory: "2g"
+spark.executor.memory: "2g"
