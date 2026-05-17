@@ -1,10 +1,10 @@
-import logging
 from pyspark.sql import SparkSession, DataFrame
 import pyspark.sql.functions as F
 from src.bronze.schemas.clickstream_schema import get_clickstream_schema
 from src.bronze.dlq_handler import DLQHandler
+from src.common.logger import get_logger
 
-logger = logging.getLogger(__name__)
+logger = get_logger(__name__)
 
 class ClickstreamIngester:
     """

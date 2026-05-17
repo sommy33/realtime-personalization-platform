@@ -1,8 +1,8 @@
 from pyspark.sql import DataFrame
 import pyspark.sql.functions as F
-import logging
+from src.common.logger import get_logger
 
-logger = logging.getLogger(__name__)
+logger = get_logger(__name__)
 
 class DLQHandler:
     """

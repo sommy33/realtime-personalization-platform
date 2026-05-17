@@ -1,0 +1,46 @@
+# Example config for Phase 4 Silver Layer
+spark:
+  "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension"
+  "spark.sql.catalog.spark_catalog": "org.apache.spark.sql.delta.catalog.DeltaCatalog"
+
+silver:
+  users:
+    enabled: true
+    source_table_path: "/tmp/delta/bronze_mysql_cdc_raw"
+    target_table_path: "/tmp/delta/silver_users"
+    checkpoint_path: "/tmp/checkpoints/silver_users_scd2"
+
+  products:
+    enabled: true
+    source_table_path: "/tmp/delta/bronze_mysql_cdc_raw"
+    target_table_path: "/tmp/delta/silver_products"
+    checkpoint_path: "/tmp/checkpoints/silver_products_scd2"
+
+  click_events:
+    enabled: true
+    source_table_path: "/tmp/delta/bronze_clickstream_raw"
+    target_table_path: "/tmp/delta/silver_click_events"
+    checkpoint_path: "/tmp/checkpoints/silver_click_events"
+    watermark_delay: "10 minutes"
+
+  sessions:
+    enabled: true
+    source_table_path: "/tmp/delta/silver_click_events"
+    target_table_path: "/tmp/delta/silver_sessions"
+    checkpoint_path: "/tmp/checkpoints/silver_sessions"
+    session_timeout: "30 minutes"
+    watermark_delay: "30 minutes"
+
+  user_item_events:
+    enabled: true
+    click_source_path: "/tmp/delta/silver_click_events"
+    orders_source_path: "/tmp/delta/silver_orders"
+    target_table_path: "/tmp/delta/silver_user_item_events"
+    checkpoint_path: "/tmp/checkpoints/silver_user_item_events"
+    watermark_delay: "1 hours"
+    weights:
+      product_view: 1
+      product_click: 2
+      add_to_cart: 5
+      purchase: 10
+      wishlist_add: 3

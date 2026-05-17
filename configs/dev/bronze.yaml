@@ -1,0 +1,27 @@
+# Example config for Phase 3 Bronze Layer
+spark:
+  "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension"
+  "spark.sql.catalog.spark_catalog": "org.apache.spark.sql.delta.catalog.DeltaCatalog"
+
+bronze:
+  dlq:
+    table_path: "/tmp/delta/bronze_ingestion_errors"
+    checkpoint_path: "/tmp/checkpoints/bronze_ingestion_errors"
+
+  cdc:
+    enabled: true
+    kafka:
+      "kafka.bootstrap.servers": "localhost:9092"
+      "subscribe": "mysql_cdc_topic"
+      "startingOffsets": "earliest"
+    table_path: "/tmp/delta/bronze_mysql_cdc_raw"
+    checkpoint_path: "/tmp/checkpoints/bronze_mysql_cdc_raw"
+
+  clickstream:
+    enabled: true
+    kafka:
+      "kafka.bootstrap.servers": "localhost:9092"
+      "subscribe": "clickstream_topic"
+      "startingOffsets": "earliest"
+    table_path: "/tmp/delta/bronze_clickstream_raw"
+    checkpoint_path: "/tmp/checkpoints/bronze_clickstream_raw"

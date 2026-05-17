@@ -1,0 +1,9 @@
+silver:
+  orders:
+    enabled: true
+    source_table_path: "/mnt/data/bronze/bronze_mysql_cdc_raw"
+    target_table_path: "/mnt/data/silver/silver_orders"
+    checkpoint_path: "/mnt/data/checkpoints/silver/orders"
+    merge_settings:
+      update_condition: "t.source_event_ts < s.source_event_ts"
+      insert_condition: "s.op != 'd'"
